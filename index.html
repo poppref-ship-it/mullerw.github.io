@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MullerArms — Стрілецький Клуб</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #161616;
+            --bg-card-hover: #1c1c1c;
+            --accent: #c8a44e;
+            --accent-dim: #a68937;
+            --accent-glow: rgba(200, 164, 78, 0.15);
+            --text-primary: #f0ece4;
+            --text-secondary: #8a8578;
+            --text-muted: #5a564e;
+            --border: #2a2720;
+            --danger: #c44e4e;
+            --success: #4ec87a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 40px 20px 30px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 30%, var(--accent-glow) 0%, transparent 50%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+            100% { transform: translate(5%, -5%) scale(1.1); opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            margin-bottom: 16px;
+            position: relative;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .logo-badge::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border: 1px solid var(--accent-dim);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .logo-icon {
+            font-size: 36px;
+            color: var(--accent);
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            animation: fadeInDown 0.6s ease-out 0.1s both;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            animation: fadeInDown 0.6s ease-out 0.2s both;
+        }
+
+        .hero-tagline {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            max-width: 320px;
+            margin: 0 auto;
+            animation: fadeInDown 0.6s ease-out 0.3s both;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 14px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--accent);
+            animation: fadeInDown 0.6s ease-out 0.4s both;
+        }
+
+        .rating-badge .stars {
+            letter-spacing: 2px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            padding: 0 16px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-primary);
+            padding-top: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-tabs::-webkit-scrollbar { display: none; }
+
+        .nav-tab {
+            flex: 1;
+            min-width: max-content;
+            padding: 10px 16px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            color: var(--accent);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            padding: 0 16px 100px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title .accent {
+            color: var(--accent);
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .info-card:active {
+            transform: scale(0.98);
+            background: var(--bg-card-hover);
+        }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .info-card-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-glow);
+            border: 1px solid var(--accent-dim);
+            border-radius: 10px;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .info-card-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .info-card-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 20px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        .service-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .service-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .service-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .service-price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .service-price small {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .service-tag {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            background: var(--bg-primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Trainer Cards */
+        .trainer-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .trainer-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .trainer-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-dim), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--bg-primary);
+            flex-shrink: 0;
+        }
+
+        .trainer-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .trainer-handle {
+            font-size: 12px;
+            color: var(--accent-dim);
+        }
+
+        .trainer-bio {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .trainer-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .trainer-tag {
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-glow);
+            border: 1px solid rgba(200, 164, 78, 0.2);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Weapons List */
+        .weapon-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .weapon-item:last-child {
+            border-bottom: none;
+        }
+
+        .weapon-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .weapon-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .weapon-type {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Location Section */
+        .location-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .location-map {
+            width: 100%;
+            height: 160px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            position: relative;
+        }
+
+        .location-map::after {
+            content: 'Ірпінь, вул. Мінеральна, 7';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            background: rgba(10,10,10,0.8);
+            padding: 4px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .location-info {
+            padding: 16px;
+        }
+
+        .location-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .location-row .icon {
+            font-size: 16px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .location-row a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Reviews */
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+        }
+
+        .review-stars {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .review-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Bottom CTA */
+        .bottom-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 16px;
+            padding-bottom: max(12px, env(safe-area-inset-bottom));
+            background: linear-gradient(to top, var(--bg-primary) 80%, transparent);
+            z-index: 200;
+            display: flex;
+            gap: 10px;
+        }
+
+        .cta-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .cta-btn.primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .cta-btn.primary:active {
+            background: var(--accent-dim);
+            transform: scale(0.97);
+        }
+
+        .cta-btn.secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .cta-btn.secondary:active {
+            background: var(--bg-card-hover);
+            transform: scale(0.97);
+        }
+
+        /* Course Module Steps */
+        .module-step {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .module-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 17px;
+            top: 40px;
+            bottom: -16px;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .module-number {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-glow);
+            border: 1px solid var(--accent-dim);
+            border-radius: 50%;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .module-content h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .module-content p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider span {
+            font-family: 'Oswald', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Accordion */
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 16px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .faq-question .arrow {
+            transition: transform 0.3s;
+            color: var(--accent);
+        }
+
+        .faq-item.open .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 16px 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 0; }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="logo-badge">
+            <div class="logo-icon">🎯</div>
+        </div>
+        <h1>MULLER<span>ARMS</span></h1>
+        <div class="hero-subtitle">Стрілецький клуб</div>
+        <div class="hero-tagline">
+            Професійне навчання стрільбі з пістолетів, карабінів та рушниць. Ірпінь, Київська область.
+        </div>
+        <div class="rating-badge">
+            <span class="stars">★★★★★</span>
+            <span>5.0</span>
+            <span style="color: var(--text-muted)">· Google</span>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-tab="about">Про нас</button>
+    <button class="nav-tab" data-tab="services">Послуги</button>
+    <button class="nav-tab" data-tab="trainers">Тренери</button>
+    <button class="nav-tab" data-tab="arsenal">Арсенал</button>
+    <button class="nav-tab" data-tab="contacts">Контакти</button>
+</div>
+
+<!-- Tab: About -->
+<div class="section active" id="tab-about">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">2017</div>
+            <div class="stat-label">Рік заснування</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">50+</div>
+            <div class="stat-label">Резидентів</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">150+</div>
+            <div class="stat-label">Членів клубу</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">11</div>
+            <div class="stat-label">Видів зброї</div>
+        </div>
+    </div>
+
+    <div class="section-title">Про <span class="accent">клуб</span></div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">🏛</div>
+            <div class="info-card-title">Наша філософія</div>
+        </div>
+        <div class="info-card-text">
+            Muller Arms — це не просто тир. Для нас стрільба — окрема культура та філософія. Дисципліна, відданість та навички, які обов'язково знадобляться у житті. Назва клубу походить від прізвища засновника: Muller — «мельник» німецькою, Arms — «зброя» англійською.
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">🎖</div>
+            <div class="info-card-title">Офіційний статус</div>
+        </div>
+        <div class="info-card-text">
+            Клуб входить до Федерації практичної стрільби України (ФПСУ) та підпорядковується Міністерству молоді та спорту. Наші члени беруть участь в офіційних змаганнях — Кубках та Чемпіонатах України. У 2024 році два стрільці отримали звання КМС.
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">📍</div>
+            <div class="info-card-title">3 площадки</div>
+        </div>
+        <div class="info-card-text">
+            <strong>Тир в Ірпені</strong> (25×5 м) — пістолети та ознайомчі заняття.<br>
+            <strong>ССК «Практика»</strong>, Капітанівка (50×40 м) — тактика, самозахист, спортивні вправи.<br>
+            <strong>ССК «Стрілок»</strong>, Бровари (до 300 м) — робота з гвинтівками на дальніх дистанціях.
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">🤝</div>
+            <div class="info-card-title">Благодійність</div>
+        </div>
+        <div class="info-card-text">
+            Клуб регулярно проводить благодійні тренування та збори для ЗСУ. Торік MullerArms збирав кошти на автомобіль для артилерійської батареї.
+        </div>
+    </div>
+
+    <div class="divider"><span>Відгуки</span></div>
+
+    <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«Круті і душевні фахівці, завжди допоможуть оволодіти мистецтвом поводження зі зброєю. Раджу як для новачків, так і для людей з досвідом.»</div>
+    </div>
+    <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«Інструктори пояснюють все дуже доступно і детально. Можна задавати будь-які питання — жодного зазнайства.»</div>
+    </div>
+    <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«Вирішила спробувати стрільбу як нове хобі — надзвичайно задоволена! Навчають справжні професіонали, кожне заняття — щось нове.»</div>
+    </div>
+</div>
+
+<!-- Tab: Services -->
+<div class="section" id="tab-services">
+    <div class="section-title">Наші <span class="accent">послуги</span></div>
+
+    <div class="service-card">
+        <div class="service-name">Індивідуальне тренування</div>
+        <div class="service-desc">Персональне заняття з інструктором. Робота над технікою стрільби, стійкою, прицілюванням. Підходить для будь-якого рівня підготовки.</div>
+        <div class="service-footer">
+            <div class="service-price">1 500 <small>грн</small></div>
+            <div class="service-tag">Від 1 години</div>
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-name">Групові тренування</div>
+        <div class="service-desc">Тренування в групі 3-6 осіб. Теоретичні та практичні знання, стрільба з різних видів зброї: Fort 12/14/18, АКМ, AR-15, Mossberg 500.</div>
+        <div class="service-footer">
+            <div class="service-price">1 500 <small>грн</small></div>
+            <div class="service-tag">3-6 осіб</div>
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-name">Базове тренування з автоматом</div>
+        <div class="service-desc">Групове заняття з карабіном-автоматом. Включає теорію, практику безпечного поводження та 10 пострілів для кожного учасника.</div>
+        <div class="service-footer">
+            <div class="service-price">1 400 <small>грн</small></div>
+            <div class="service-tag">Базовий</div>
+        </div>
+    </div>
+
+    <div class="divider"><span>Флагманський курс</span></div>
+
+    <div class="service-card" style="border-color: var(--accent-dim);">
+        <div class="service-name" style="color: var(--accent);">🎖 Курс майбутнього бійця</div>
+        <div class="service-desc">Триступеневий курс від початківця до впевненого стрільця. 3 тижні, 3 модулі. Сертифікат по завершенню.</div>
+        <div class="service-footer">
+            <div class="service-price">9 900 <small>грн</small></div>
+            <div class="service-tag">3 модулі</div>
+        </div>
+    </div>
+
+    <div style="margin-top: 16px;">
+        <div class="module-step">
+            <div class="module-number">1</div>
+            <div class="module-content">
+                <h4>Модуль 1 — Тир</h4>
+                <p>Тригодинна презентація: що таке зброя, принцип дії, пристрілка. Перший практичний досвід стрільби. Тривалість ~5 годин.</p>
+            </div>
+        </div>
+        <div class="module-step">
+            <div class="module-number">2</div>
+            <div class="module-content">
+                <h4>Модуль 2 — Полігон (50 м)</h4>
+                <p>Серії стрільби, переноси, розвороти та інші елементи на відкритому майданчику. Тривалість ~3 години.</p>
+            </div>
+        </div>
+        <div class="module-step">
+            <div class="module-number">3</div>
+            <div class="module-content">
+                <h4>Модуль 3 — Полігон (300 м)</h4>
+                <p>Комплексні вправи з гвинтівкою/оптикою в русі на різних дистанціях. Тривалість ~3 години. Видача сертифіката.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><span>Додатково</span></div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">💰</div>
+            <div class="info-card-title">Ціни</div>
+        </div>
+        <div class="info-card-text">
+            Тренування зі своєю зброєю — від 1 000 грн/год.<br>
+            Оренда зброї — від 1 500 грн.<br>
+            Набої — ~35 грн/постріл.<br>
+            Знижки для військових, УБД та членів ФПСУ.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+            Спорт (практична стрільба)
+            <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+            <div class="faq-answer-inner">
+                Найкращий шлях оволодіння зброєю для цивільних. Тренери готують спортсменів, клуб формує команди для Кубків та Чемпіонатів України. У 2024 — 2 стрільці отримали КМС.
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+            Самооборона з вогнепальною зброєю
+            <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+            <div class="faq-answer-inner">
+                Робота з пістолетом та довгоствольною зброєю. Напрацювання бази та сценаріїв можливого розвитку подій з відповідними алгоритмами дій.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tab: Trainers -->
+<div class="section" id="tab-trainers">
+    <div class="section-title">Наші <span class="accent">тренери</span></div>
+
+    <div class="trainer-card">
+        <div class="trainer-header">
+            <div class="trainer-avatar">ОМ</div>
+            <div>
+                <div class="trainer-name">Олександр Мельник</div>
+                <div class="trainer-handle">@instructor_muller</div>
+            </div>
+        </div>
+        <div class="trainer-bio">
+            Засновник клубу. Шлях у стрільбі з 2006 року. Служба в спецпідрозділі, державній та приватних службах безпеки. Сертифікований суддя (Range Officer) та інструктор IPSC. Неодноразовий призер змагань з тактико-прикладної та практичної стрільби. З 24 лютого 2022 року брав участь в обороні Київщини. 20 березня отримав важке поранення, після реабілітації повернувся до інструкторської діяльності.
+        </div>
+        <div class="trainer-tags">
+            <span class="trainer-tag">IPSC Інструктор</span>
+            <span class="trainer-tag">Range Officer</span>
+            <span class="trainer-tag">Засновник</span>
+            <span class="trainer-tag">Бойовий досвід</span>
+        </div>
+    </div>
+
+    <div class="trainer-card">
+        <div class="trainer-header">
+            <div class="trainer-avatar">ОЧ</div>
+            <div>
+                <div class="trainer-name">Олександр Чиж</div>
+                <div class="trainer-handle">@pozyvniy_chizh</div>
+            </div>
+        </div>
+        <div class="trainer-bio">
+            Співзасновник клубу. Понад 11 років досвіду з вогнепальною зброєю, 8+ років військового досвіду. З 24 лютого 2022 року — зачищав Ірпінь та Бучу. Працює з військовими підрозділами. Має сертифікати домедичної підготовки. Поєднує практичну та тактико-прикладну стрільбу з фізичними навантаженнями.
+        </div>
+        <div class="trainer-tags">
+            <span class="trainer-tag">11+ років досвіду</span>
+            <span class="trainer-tag">Військовий</span>
+            <span class="trainer-tag">Домедпідготовка</span>
+            <span class="trainer-tag">Співзасновник</span>
+        </div>
+    </div>
+
+    <div class="divider"><span>Підхід</span></div>
+
+    <div class="info-card">
+        <div class="info-card-text">
+            <strong>Інструктор</strong> — показує, як стріляти.<br>
+            <strong>Тренер</strong> — працює над розвитком навичок та мотивує.<br><br>
+            В MullerArms обидва підходи поєднуються. Мета — навчити діяти зі зброєю інстинктивно, ефективно, швидко та влучно.
+        </div>
+    </div>
+</div>
+
+<!-- Tab: Arsenal -->
+<div class="section" id="tab-arsenal">
+    <div class="section-title">Наш <span class="accent">арсенал</span></div>
+
+    <div class="info-card">
+        <div class="info-card-text" style="margin-bottom: 0;">
+            Клуб має 11 видів зброї для тренувань. Основний набір — пістолет, карабін та рушниця.
+        </div>
+    </div>
+
+    <div class="info-card" style="padding: 12px 20px;">
+        <div class="weapon-item">
+            <div class="weapon-icon">🔫</div>
+            <div>
+                <div class="weapon-name">Fort 12</div>
+                <div class="weapon-type">Пістолет</div>
+            </div>
+        </div>
+        <div class="weapon-item">
+            <div class="weapon-icon">🔫</div>
+            <div>
+                <div class="weapon-name">Fort 14</div>
+                <div class="weapon-type">Пістолет</div>
+            </div>
+        </div>
+        <div class="weapon-item">
+            <div class="weapon-icon">🔫</div>
+            <div>
+                <div class="weapon-name">Fort 18</div>
+                <div class="weapon-type">Пістолет</div>
+            </div>
+        </div>
+        <div class="weapon-item">
+            <div class="weapon-icon">⚔️</div>
+            <div>
+                <div class="weapon-name">АКМ 7.62×39</div>
+                <div class="weapon-type">Автомат Калашникова</div>
+            </div>
+        </div>
+        <div class="weapon-item">
+            <div class="weapon-icon">⚔️</div>
+            <div>
+                <div class="weapon-name">AR-15 .223 Rem</div>
+                <div class="weapon-type">Напівавтоматичний карабін</div>
+            </div>
+        </div>
+        <div class="weapon-item">
+            <div class="weapon-icon">🎯</div>
+            <div>
+                <div class="weapon-name">Mossberg 500 12 cal</div>
+                <div class="weapon-type">Помпова рушниця</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><span>Калібри та типи</span></div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">📋</div>
+            <div class="info-card-title">Категорії зброї</div>
+        </div>
+        <div class="info-card-text">
+            <strong>Пістолети</strong> — для роботи в тирі та базових тренувань.<br>
+            <strong>Карабіни АК/AR</strong> — для тактичної підготовки та практичної стрільби. Тюнінговані AR-15 для спорту.<br>
+            <strong>Рушниці</strong> — гладкоствольні помпові для самооборони.<br>
+            <strong>Дрібнокаліберні (.22 LR)</strong> — для молоді та початківців.<br>
+            <strong>Карабіни в пістолетному калібрі</strong> — популярний вибір для тренувань.
+        </div>
+    </div>
+</div>
+
+<!-- Tab: Contacts -->
+<div class="section" id="tab-contacts">
+    <div class="section-title"><span class="accent">Контакти</span></div>
+
+    <div class="location-block">
+        <div class="location-map">📍</div>
+        <div class="location-info">
+            <div class="location-row">
+                <span class="icon">🏢</span>
+                <span>м. Ірпінь, вул. Мінеральна, 7</span>
+            </div>
+            <div class="location-row">
+                <span class="icon">🕐</span>
+                <span>Пн-Нд: 8:00 — 20:00 (за записом)</span>
+            </div>
+            <div class="location-row">
+                <span class="icon">📞</span>
+                <a href="tel:+380960264475">+38 096 026 44 75</a>
+            </div>
+            <div class="location-row">
+                <span class="icon">📞</span>
+                <a href="tel:+380996533061">+38 099 653 30 61</a>
+            </div>
+            <div class="location-row">
+                <span class="icon">📧</span>
+                <a href="mailto:mullerarms@gmail.com">mullerarms@gmail.com</a>
+            </div>
+            <div class="location-row">
+                <span class="icon">🌐</span>
+                <a href="https://mullerarms.com" target="_blank">mullerarms.com</a>
+            </div>
+            <div class="location-row">
+                <span class="icon">📸</span>
+                <a href="https://instagram.com/mullerarms" target="_blank">@mullerarms</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><span>Структура клубу</span></div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">👑</div>
+            <div class="info-card-title">Рівні членства</div>
+        </div>
+        <div class="info-card-text">
+            <strong>Резиденти (50+ осіб)</strong> — еліта клубу, власники зброї з регулярними тренуваннями та участю у змаганнях.<br><br>
+            <strong>Члени клубу (150+ осіб)</strong> — відвідують регулярні тренування, проходять шлях до резидента.<br><br>
+            <strong>Гості</strong> — ознайомчі заняття, подарункові сертифікати, разові тренування.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+            Як стати членом клубу?
+            <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+            <div class="faq-answer-inner">
+                Клуб проводить ретельний відбір. Починайте з ознайомчих занять або «Курсу майбутнього бійця». Після проходження курсу багато клієнтів стають резидентами. Зателефонуйте або напишіть для запису.
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+            Чи потрібен досвід?
+            <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+            <div class="faq-answer-inner">
+                Ні, клуб підходить для будь-якого рівня підготовки. Тренери адаптують програму під кожного учня — від повного новачка до досвідченого стрільця.
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+            Чи є знижки для військових?
+            <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+            <div class="faq-answer-inner">
+                Так! Для військових та УБД — спеціальні ціни. Наприклад, участь у дуелях: звичайна — 2 000 грн, для військових — 1 500 грн, для членів клубу в ФПСУ — 1 350 грн.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom CTA -->
+<div class="bottom-cta">
+    <a href="tel:+380960264475" class="cta-btn secondary">📞 Зателефонувати</a>
+    <button class="cta-btn primary" id="bookBtn">🎯 Записатись</button>
+</div>
+
+<script>
+    // Telegram Web App init
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+        tg.ready();
+        tg.expand();
+        
+        // Adapt to Telegram theme if available
+        if (tg.themeParams?.bg_color) {
+            // Keep dark theme regardless
+        }
+    }
+
+    // Tab Navigation
+    const tabs = document.querySelectorAll('.nav-tab');
+    const sections = document.querySelectorAll('.section');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            sections.forEach(s => s.classList.remove('active'));
+            
+            tab.classList.add('active');
+            document.getElementById(`tab-${target}`).classList.add('active');
+            
+            // Haptic feedback
+            if (tg?.HapticFeedback) {
+                tg.HapticFeedback.selectionChanged();
+            }
+
+            // Scroll to top of content
+            window.scrollTo({ top: 280, behavior: 'smooth' });
+        });
+    });
+
+    // FAQ Toggle
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+        
+        if (tg?.HapticFeedback) {
+            tg.HapticFeedback.impactOccurred('light');
+        }
+    }
+
+    // Book Button
+    document.getElementById('bookBtn').addEventListener('click', () => {
+        if (tg) {
+            tg.openLink('https://mullerarms.com/#book');
+        } else {
+            window.open('https://mullerarms.com', '_blank');
+        }
+    });
+</script>
+
+</body>
+</html>
